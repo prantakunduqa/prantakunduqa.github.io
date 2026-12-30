@@ -4987,7 +4987,8 @@ button.action-btn:hover svg {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
   gap: 8px 28px;
-  padding: 20px 0;
+  padding: 20px 20px;
+  border-left: 3.5px solid transparent;
   border-bottom: 1px solid #e6eee9;
 }
 
