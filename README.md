@@ -1,84 +1,58 @@
-# Pranta Kundu vCard - Personal portfolio
+# Pranta Kundu — Portfolio
 
-Welcome to vCard, a premium, fully responsive personal portfolio template designed to showcase your skills, projects, and professional journey. Built with HTML, CSS, and JavaScript, vCard is perfect for software developers, designers, freelancers, and anyone looking to create a stunning online presence. With a sleek design, light and dark theme support, and compatibility across all devices, vCard helps you stand out in a professional and modern way.
-
-## Why Choose vCard?
-
-- Fully Responsive: Seamlessly adapts to desktops, tablets, and mobile devices for a flawless user experience.
-- Light & Dark Themes: Toggle between elegant light and dark modes to suit your style or user preferences.
-- Easy Customization: Clean, well-documented code makes it simple to personalize with your own content, colors, and branding.
-- Interactive Features: Includes a dynamic portfolio filter, testimonials carousel, contact form, and smooth navigation.
-- Professional Design: Inspired by modern web trends, vCard is ideal for showcasing your work as a software developer, designer, or freelancer.
-- Fast & Lightweight: Optimized for performance to ensure quick load times and smooth interactions.
-
-Features
-
-- Portfolio Section: Display your projects with category filters (e.g., Web Development, Applications, Web Design).
-- Resume Timeline: Highlight your education and work experience in a clean, chronological format.
-- Skills Progress Bars: Showcase your technical skills with visually appealing progress indicators.
-- Blog Section: Share your insights with a blog layout for articles or updates.
-- Contact Form & Map: Integrated contact form and Google Maps embed for easy communication.
-- Social Media Links: Connect with your audience via customizable social media icons.
-- Theme Toggle: Switch between light and dark themes with a single click.
-- Cross-Browser Compatibility: Tested on modern browsers for consistent performance.
-
-## Installation & Setup
-
-After purchasing vCard, follow these steps to set up your portfolio:
-
-### Download the Template:
-
-After completing your purchase on Buy Me a Coffee, download the ZIP file containing the template.
-Extract the ZIP to a folder on your computer.
-
-### Customize the Content:
-
-- Open the index.html file in a text editor (e.g., VS Code, Sublime Text).
-- Update the text (e.g., name, bio, projects, contact info) to reflect your personal details.
-- Replace placeholder images in the ./assets/images/ folder with your own (e.g., avatar, project thumbnails).
-- Modify the style.css file to adjust colors, fonts, or layout if desired.
-
-### Test Locally:
-
-- Open index.html in a web browser to preview your changes.
-- Ensure all images, links, and interactive features (e.g., theme toggle, portfolio filter) work as expected.
-
-### Deploy Online:
-
-- Upload the entire project folder to your web hosting service (e.g., Netlify, GitHub Pages, Vercel).
-- Use an FTP client or hosting platform’s deployment tools to publish the files.
-- Verify the live site to confirm responsiveness and functionality.
-
-## Prerequisites
-
-- Before setting up vCard, ensure you have:
-- A text editor for customizing HTML/CSS/JavaScript (e.g., VS Code).
-- A modern web browser (e.g., Chrome, Firefox, Edge) for testing.
-- Basic knowledge of HTML, CSS, and JavaScript for personalization.
-- (Optional) Web hosting for deploying the portfolio online.
+Static, zero-framework personal portfolio for **Pranta Kundu** (Software QA Lead & AI Quality Engineer), designed for fast hosting on GitHub Pages with separate HTML partials per section for easy editing.
 
 ## Folder Structure
 
-```bash
-vCard/
+```text
+├── index.html                  # Shared shell: head/SEO, left rail, profile card, modal
+├── sections/
+│   ├── about.html              # About Me panel markup
+│   ├── resume.html             # Resume panel markup (education, experience, skills)
+│   ├── works.html              # Works panel shell (cards rendered by works.js)
+│   ├── blog.html               # Blog panel shell (articles rendered by blog.js)
+│   └── contact.html            # Contact details & message form markup
+├── css/
+│   └── styles.css              # Design tokens (:root), components, responsive rules
+├── js/
+│   ├── data/
+│   │   ├── projects.js         # Portfolio projects (12)
+│   │   ├── blogs.js            # Medium articles with ISO dates (36)
+│   │   └── certifications.js   # Achievements & certifications mapped to images (7)
+│   ├── utils.js                # Safe DOM builder (el), date formatter, URL guard
+│   ├── loader.js               # Loads ./sections/*.html partials in parallel
+│   ├── modal.js                # Accessible project detail & certificate lightbox
+│   ├── router.js               # Hash routing (#about, #resume, #works, #blog, #contact)
+│   ├── works.js                # Category filters, derived counts, project cards
+│   ├── blog.js                 # Newest-first sorting, live search, dynamic counts
+│   ├── certs.js                # Certification cards opening the lightbox
+│   ├── contact.js              # Validation, honeypot, Apps Script submission
+│   └── app.js                  # Entry point: loads partials, syncs stats, boots modules
 ├── assets/
-│   ├── css/
-│   │   └── style.css
-│   ├── images/
-│   │   ├── my-avatar.png
-│   │   ├── project-1.jpg
-│   │   ├── icon-design.svg
-│   │   └── ...
-│   └── js/
-│       └── script.js
-├── website-demo-image/
-│   ├── desktop.png
-│   └── mobile.png
-├── index.html
-└── README.md
+│   └── images/
+│       ├── profile/
+│       ├── recommendations/
+│       ├── projects/
+│       └── certs/
+├── robots.txt
+└── sitemap.xml
 ```
 
-## Demo
+## Local Preview
 
-![vCard Desktop Demo](./website-demo-image/desktop.png "Desktop Demo")
-![vCard Mobile Demo](./website-demo-image/mobile.png "Mobile Demo")
+Because `js/loader.js` fetches `./sections/*.html` via `fetch()`, preview the site over HTTP (opening `index.html` directly via `file://` will be blocked by browser CORS policy):
+
+- **VS Code Live Server:** Open the folder and start Live Server (configured for port `5501` in `.vscode/settings.json`).
+- **Python:** Run `python3 -m http.server 5501` and visit `http://localhost:5501`.
+
+## Updating Content
+
+- **Edit any page section:** Open `sections/about.html`, `sections/resume.html`, `sections/works.html`, `sections/blog.html`, or `sections/contact.html`.
+- **Add a project:** Append an entry to `js/data/projects.js` (`filter`: `"manual"`, `"automation"`, or `"api"`) and drop its screenshot in `assets/images/projects/`. All counts update automatically.
+- **Add a blog article:** Append an entry to `js/data/blogs.js` with an ISO date (`"YYYY-MM-DD"`). Articles sort newest-first automatically.
+- **Add a certification:** Append an entry to `js/data/certifications.js` and place the image in `assets/images/certs/`.
+- **Edit theme colors/sizing/typography:** Update the `:root` custom properties at the top of `css/styles.css`.
+
+## Deployment
+
+Push the repository root to GitHub and enable **Settings → Pages** from the default branch (`/`). No build step is required.
