@@ -576,8 +576,8 @@ html[data-theme="dark"] .theme-icon-moon {
   position: relative;
   width: calc(100% - 24px);
   height: auto;
-  aspect-ratio: 4 / 3.8;
-  max-height: 44vh;
+  aspect-ratio: 4 / 4.2;
+  max-height: 48vh;
   flex-shrink: 0;
   margin: 12px 12px 0;
   border-radius: 16px;
@@ -617,7 +617,7 @@ html[data-theme="dark"] .theme-icon-moon {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 48% 16%;
+  object-position: 50% 80%;
   display: block;
 }
 
@@ -2369,8 +2369,14 @@ button.action-btn:hover svg {
     grid-row: 1 / 3;
     width: auto;
     height: auto;
+    aspect-ratio: auto;
+    max-height: none;
     min-height: 240px;
     margin: 10px 0 10px 10px;
+  }
+
+  .profile-card-photo img {
+    object-position: 50% 84%;
   }
 
   .profile-card-body {
@@ -4474,6 +4480,7 @@ button.action-btn:hover svg {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -6625,12 +6632,17 @@ button.action-btn:hover svg {
   .profile-card-photo {
     grid-column: 1;
     grid-row: 1;
-    width: calc(100% - 20px);
-    height: auto;
-    aspect-ratio: 1 / 1;
-    max-height: 320px;
+    width: 156px;
+    height: 196px;
+    aspect-ratio: auto;
+    max-height: none;
     min-height: 0;
-    margin: 10px 10px 0;
+    margin: 14px auto 0;
+    border-radius: 14px;
+  }
+
+  .profile-card-photo img {
+    object-position: 50% 84%;
   }
 
   .profile-card-body {
@@ -6638,7 +6650,27 @@ button.action-btn:hover svg {
     grid-row: 2;
     align-items: center;
     text-align: center;
-    padding: 16px 16px 14px;
+    padding: 12px 16px 10px;
+  }
+
+  .profile-card-name {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .profile-card-role {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+
+  .profile-card-org {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .social-row {
+    margin-top: 10px;
+    gap: 6px;
   }
 
   .profile-card-metrics,
@@ -7319,6 +7351,224 @@ html[data-theme="dark"] .modal-box {
 
 html[data-theme="dark"] .modal-banner {
   background: #162622;
+}
+
+/* ==========================================================================
+   MOBILE UI/UX STANDARD PASS (<= 600px only — Desktop 100% Untouched)
+   Touch targets · Type scale · Icon sizing · Contrast · iOS Zoom Prevention
+   ========================================================================== */
+@media (max-width: 600px) {
+  /* Header & Navigation */
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .theme-toggle svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .nav-item {
+    min-height: 36px;
+    padding: 7px 11px;
+  }
+
+  .nav-item span {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* Profile Card Buttons & Social Icons (Standard Touch Targets) */
+  .social-row {
+    gap: 8px;
+  }
+
+  .social-row a {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .social-row a svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .profile-card-actions {
+    gap: 6px;
+  }
+
+  .action-btn {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    gap: 6px;
+  }
+
+  .action-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Typography Scale & Readable Contrast */
+  .sec-title {
+    font-size: 22px;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+  }
+
+  .swiss-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+
+  .swiss-count-note {
+    font-size: 11px;
+  }
+
+  .swiss-headline {
+    font-size: 19.5px;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    color: #111f1b;
+  }
+
+  .swiss-lead {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #3f554e;
+  }
+
+  .swiss-index-term {
+    font-size: 14px;
+  }
+
+  .swiss-index-num {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+
+  .swiss-index-desc,
+  .swiss-exp-desc,
+  .swiss-edu-desc,
+  .swiss-rec-quote,
+  .repo-detail-desc {
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: #3f554e;
+  }
+
+  /* Buttons, Filters & Interactive Controls */
+  .swiss-index-toggle {
+    min-height: 38px;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .swiss-index-toggle-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  #panel-works .swiss-filter-btn,
+  .swiss-blog-topics .blog-topic-btn {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+
+  .swiss-works-meta {
+    font-size: 11.5px;
+    gap: 6px 10px;
+  }
+
+  .repo-list-title {
+    font-size: 13px;
+  }
+
+  .repo-list-cat,
+  .repo-spec-index,
+  .repo-spec-key,
+  .repo-local-note {
+    font-size: 11px;
+  }
+
+  .repo-detail-title {
+    font-size: 19px;
+  }
+
+  .repo-cat-badge,
+  .repo-tech-chip {
+    font-size: 11.5px;
+  }
+
+  .repo-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+  }
+
+  .repo-icon-gh {
+    width: 16px;
+    height: 16px;
+  }
+
+  .repo-icon-ext {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Resume Mobile Alignment */
+  .swiss-exp-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 16px 14px;
+  }
+
+  .swiss-exp-row.is-current {
+    padding: 16px 14px;
+  }
+
+  .swiss-exp-role,
+  .swiss-edu-uni {
+    font-size: 15.5px;
+  }
+
+  .swiss-exp-focus {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  /* Contact Inputs (16px prevents iOS Safari auto-zoom on focus) */
+  .swiss-input,
+  .swiss-blog-search .blog-search-input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 14px;
+    font-weight: 600;
+    justify-content: center;
+  }
+
+  /* Mobile Dark Mode Text Contrast */
+  html[data-theme="dark"] .swiss-headline {
+    color: #eef6f3;
+  }
+
+  html[data-theme="dark"] .swiss-lead,
+  html[data-theme="dark"] .swiss-index-desc,
+  html[data-theme="dark"] .swiss-exp-desc,
+  html[data-theme="dark"] .swiss-edu-desc,
+  html[data-theme="dark"] .swiss-rec-quote,
+  html[data-theme="dark"] .repo-detail-desc {
+    color: #b4c9c2;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
