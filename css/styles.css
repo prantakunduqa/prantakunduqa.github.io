@@ -4834,10 +4834,6 @@ button.action-btn:hover svg {
   transform: scaleY(1);
 }
 
-.swiss-index-row:last-child .swiss-index-term {
-  color: var(--color-accent-dark);
-}
-
 .swiss-index-term {
   display: flex;
   align-items: baseline;
@@ -6975,10 +6971,6 @@ html[data-theme="dark"] .swiss-index-row {
 
 html[data-theme="dark"] .swiss-index-row:last-child {
   border-bottom-color: #243c34;
-}
-
-html[data-theme="dark"] .swiss-index-row:last-child .swiss-index-term {
-  color: #67d7a8;
 }
 
 html[data-theme="dark"] .swiss-index-row:hover {
