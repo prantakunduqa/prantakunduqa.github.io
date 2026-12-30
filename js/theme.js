@@ -2,6 +2,7 @@ window.Portfolio = window.Portfolio || {};
 
 window.Portfolio.theme = (function () {
   const STORAGE_KEY = "portfolio-theme";
+  const DEFAULT_THEME = "light";
   let toggleBtn = null;
 
   function getSavedTheme() {
@@ -21,17 +22,10 @@ window.Portfolio.theme = (function () {
     }
   }
 
-  function getSystemTheme() {
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
-    return "light";
-  }
-
   function getCurrentTheme() {
     const attr = document.documentElement.getAttribute("data-theme");
     if (attr === "dark" || attr === "light") return attr;
-    return getSavedTheme() || getSystemTheme();
+    return getSavedTheme() || DEFAULT_THEME;
   }
 
   function applyTheme(theme) {
@@ -62,20 +56,6 @@ window.Portfolio.theme = (function () {
         applyTheme(nextTheme);
         saveTheme(nextTheme);
       });
-    }
-
-    if (window.matchMedia) {
-      const media = window.matchMedia("(prefers-color-scheme: dark)");
-      const onMediaChange = event => {
-        if (!getSavedTheme()) {
-          applyTheme(event.matches ? "dark" : "light");
-        }
-      };
-      if (typeof media.addEventListener === "function") {
-        media.addEventListener("change", onMediaChange);
-      } else if (typeof media.addListener === "function") {
-        media.addListener(onMediaChange);
-      }
     }
   }
 

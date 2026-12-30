@@ -27,13 +27,14 @@
   <!-- Theme pre-paint init (prevents flash on reload) -->
   <script>
     (function () {
+      var theme = "light";
       try {
         var saved = localStorage.getItem("portfolio-theme");
-        var theme = saved === "dark" || saved === "light"
-          ? saved
-          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
+        if (saved === "dark" || saved === "light") {
+          theme = saved;
+        }
       } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
 
