@@ -127,7 +127,26 @@ window.Portfolio.expertise = (function () {
     return node;
   }
 
+  function initSwissToggle() {
+    const list = document.getElementById("expertise-list");
+    const toggleBtn = document.getElementById("expertise-toggle");
+    if (!list || !toggleBtn) return;
+
+    const labelEl = toggleBtn.querySelector(".swiss-index-toggle-label");
+    const totalCount = list.querySelectorAll(".swiss-index-row").length;
+    const totalLabel = `View all ${String(totalCount).padStart(2, "0")}`;
+
+    toggleBtn.addEventListener("click", () => {
+      const isCollapsed = list.classList.toggle("is-collapsed");
+      const expanded = !isCollapsed;
+      toggleBtn.setAttribute("aria-expanded", String(expanded));
+      if (labelEl) labelEl.textContent = expanded ? "Show less" : totalLabel;
+    });
+  }
+
   function init() {
+    initSwissToggle();
+
     const root = document.getElementById("expertise-explorer");
     if (!root) return;
 

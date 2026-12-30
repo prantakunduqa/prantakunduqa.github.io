@@ -4467,25 +4467,53 @@ button.action-btn:hover svg {
 }
 
 /* ==========================================================================
-   SWISS MINIMAL ABOUT ME (Zero Boxes · Pure Typography & Hairlines)
+   ABOUT ME (Editorial First Impression · Soft Workflow Band · Sequential Index)
    ========================================================================== */
+@keyframes about-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .swiss-intro {
-  margin: 4px 0 34px;
-  max-width: 68ch;
+  position: relative;
+  margin: 4px 0 28px;
+  padding: 2px 0 24px;
+  border-bottom: 1px solid #dce8e2;
+  animation: about-rise 0.38s cubic-bezier(0.25, 1, 0.5, 1) both;
 }
 
 .swiss-headline {
   margin: 0;
-  font-size: clamp(21px, 2.2vw, 28px);
-  font-weight: 700;
-  line-height: 1.24;
-  letter-spacing: -0.025em;
-  color: #162320;
+  max-width: 29ch;
+  font-size: clamp(23px, 2.65vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #111f1b;
+}
+
+.swiss-headline-accent {
+  color: #111f1b;
+  box-shadow: inset 0 -0.32em 0 rgba(78, 178, 134, 0.28);
+  padding: 0 2px;
+  border-radius: 2px;
+  transition: box-shadow 0.22s ease;
+}
+
+.swiss-intro:hover .swiss-headline-accent {
+  box-shadow: inset 0 -0.44em 0 rgba(78, 178, 134, 0.36);
 }
 
 .swiss-lead {
-  margin: 12px 0 0;
-  font-size: 14.5px;
+  margin: 14px 0 0;
+  max-width: 66ch;
+  font-size: 14.8px;
   line-height: 1.72;
   color: var(--color-text-muted);
 }
@@ -4499,31 +4527,42 @@ button.action-btn:hover svg {
 }
 
 .swiss-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-text-subtle);
+  color: #1c5a43;
+}
+
+.swiss-eyebrow::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--color-accent-grad-start);
 }
 
 .swiss-count-note {
   font-family: var(--font-mono);
   font-size: 11px;
+  font-weight: 600;
   color: var(--color-text-subtle);
 }
 
-/* Override heavy boxed pipeline inside Swiss Minimal About */
+/* Soft Recessed Workflow Band */
 .quality-pipeline.swiss-pipeline {
-  margin: 0 0 34px;
-  padding: 24px 0 22px;
-  border: 0;
-  border-top: 1px solid #dce6e1;
-  border-bottom: 1px solid #dce6e1;
-  border-radius: 0;
-  background: transparent;
+  margin: 0;
+  padding: 20px 22px 18px;
+  border: 1px solid #e1ede7;
+  border-radius: 14px;
+  background: #f5fbf8;
   box-shadow: none;
   overflow: visible;
+  animation: about-rise 0.46s cubic-bezier(0.25, 1, 0.5, 1) 0.1s both;
 }
 
 .quality-pipeline.swiss-pipeline::before {
@@ -4661,6 +4700,10 @@ button.action-btn:hover svg {
 
 .swiss-pipe-caption {
   margin-top: 16px;
+  padding: 10px 13px;
+  border-radius: 9px;
+  border: 1px solid #dfece6;
+  background: #ffffff;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -4672,11 +4715,11 @@ button.action-btn:hover svg {
 }
 
 .swiss-pipeline .pipeline-stage-pill {
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(78, 178, 134, 0.14);
   color: var(--color-accent-dark);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
@@ -4684,33 +4727,108 @@ button.action-btn:hover svg {
   color: #93a39e;
 }
 
-/* Swiss Minimal Expertise Index Table */
+/* Swiss Minimal Sequential Expertise Index (04 visible, toggle for full view) */
 .swiss-expertise {
   padding-top: 2px;
+  margin-bottom: 30px;
+  animation: about-rise 0.42s cubic-bezier(0.25, 1, 0.5, 1) 0.05s both;
+}
+
+.swiss-index.is-collapsed .swiss-index-row.is-extra {
+  display: none;
+}
+
+.swiss-index:not(.is-collapsed) .swiss-index-row.is-extra {
+  animation: about-rise 0.26s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+
+.swiss-index-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+
+.swiss-index-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  border: 1px solid #d4e3dc;
+  background: #ffffff;
+  color: #1c5a43;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.swiss-index-toggle:hover {
+  border-color: var(--color-accent-grad-start);
+  background: #f2faf6;
+  color: var(--color-accent-dark);
+  transform: translateY(-1px);
+}
+
+.swiss-index-toggle-icon {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.24s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.swiss-index-toggle[aria-expanded="true"] .swiss-index-toggle-icon {
+  transform: rotate(180deg);
 }
 
 .swiss-index {
   margin: 0;
   padding: 0;
-  border-top: 1px solid #dce6e1;
+  border-top: 1px solid #d4e3dc;
 }
 
 .swiss-index-row {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 210px) 1fr;
+  grid-template-columns: minmax(0, 215px) 1fr;
   gap: 8px 28px;
-  padding: 15px 0;
-  border-bottom: 1px solid #e6eee9;
+  padding: 15px 10px 15px 8px;
+  border-bottom: 1px solid #e4ede8;
   transition: background-color 0.18s ease, padding-left 0.18s ease;
 }
 
 .swiss-index-row:last-child {
-  border-bottom: 0;
+  border-bottom: 1px solid #d4e3dc;
+}
+
+.swiss-index-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2.5px;
+  border-radius: 9999px;
+  background: var(--color-accent-grad-start);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
 .swiss-index-row:hover {
-  padding-left: 6px;
-  background: linear-gradient(90deg, rgba(78, 178, 134, 0.045) 0%, transparent 100%);
+  padding-left: 14px;
+  background: linear-gradient(90deg, rgba(78, 178, 134, 0.08) 0%, transparent 90%);
+}
+
+.swiss-index-row:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.swiss-index-row:last-child .swiss-index-term {
+  color: var(--color-accent-dark);
 }
 
 .swiss-index-term {
@@ -4724,10 +4842,16 @@ button.action-btn:hover svg {
 }
 
 .swiss-index-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(78, 178, 134, 0.12);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  color: var(--color-accent-grad-start);
+  color: var(--color-accent-dark);
   flex-shrink: 0;
 }
 
@@ -4739,6 +4863,14 @@ button.action-btn:hover svg {
 }
 
 @media (max-width: 760px) {
+  .swiss-intro {
+    padding: 2px 0 20px;
+  }
+
+  .quality-pipeline.swiss-pipeline {
+    padding: 18px 16px 16px;
+  }
+
   .swiss-pipeline .pipeline-steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px 12px;
@@ -4746,8 +4878,8 @@ button.action-btn:hover svg {
 
   .swiss-index-row {
     grid-template-columns: 1fr;
-    gap: 4px;
-    padding: 13px 0;
+    gap: 5px;
+    padding: 13px 6px;
   }
 }
 
@@ -5298,6 +5430,7 @@ button.action-btn:hover svg {
     opacity: 0;
     transform: translateY(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -5926,6 +6059,7 @@ button.action-btn:hover svg {
   from {
     transform: translate(-50%, -50%) rotate(0deg);
   }
+
   to {
     transform: translate(-50%, -50%) rotate(360deg);
   }
@@ -5935,9 +6069,11 @@ button.action-btn:hover svg {
   0% {
     background-position: 0% 0%, 0% 50%;
   }
+
   50% {
     background-position: 0% 0%, 100% 50%;
   }
+
   100% {
     background-position: 0% 0%, 0% 50%;
   }
@@ -6062,16 +6198,14 @@ button.action-btn:hover svg {
   left: 50%;
   width: max(180%, 1200px);
   height: max(180%, 1200px);
-  background: conic-gradient(
-    from 0deg,
-    rgba(63, 111, 128, 0.28) 0deg,
-    #3f6f80 70deg,
-    #4eb286 145deg,
-    #6bc45f 210deg,
-    #2dd4bf 265deg,
-    rgba(78, 178, 134, 0.24) 320deg,
-    rgba(63, 111, 128, 0.28) 360deg
-  );
+  background: conic-gradient(from 0deg,
+      rgba(63, 111, 128, 0.28) 0deg,
+      #3f6f80 70deg,
+      #4eb286 145deg,
+      #6bc45f 210deg,
+      #2dd4bf 265deg,
+      rgba(78, 178, 134, 0.24) 320deg,
+      rgba(63, 111, 128, 0.28) 360deg);
   animation: contact-orbit-spin 6s linear infinite;
   z-index: 0;
   pointer-events: none;
@@ -6197,16 +6331,14 @@ button.action-btn:hover svg {
   left: 50%;
   width: max(180%, 760px);
   height: max(180%, 760px);
-  background: conic-gradient(
-    from 0deg,
-    rgba(63, 111, 128, 0.22) 0deg,
-    #3f6f80 80deg,
-    #4eb286 165deg,
-    #6bc45f 230deg,
-    #2dd4bf 285deg,
-    rgba(78, 178, 134, 0.2) 340deg,
-    rgba(63, 111, 128, 0.22) 360deg
-  );
+  background: conic-gradient(from 0deg,
+      rgba(63, 111, 128, 0.22) 0deg,
+      #3f6f80 80deg,
+      #4eb286 165deg,
+      #6bc45f 230deg,
+      #2dd4bf 285deg,
+      rgba(78, 178, 134, 0.2) 340deg,
+      rgba(63, 111, 128, 0.22) 360deg);
   animation: contact-orbit-spin 4.4s linear infinite;
   z-index: 0;
   pointer-events: none;
@@ -6742,6 +6874,75 @@ html[data-theme="dark"] .swiss-work-title,
 html[data-theme="dark"] .swiss-pipeline .pipeline-step.is-active .pipeline-name,
 html[data-theme="dark"] .swiss-pipeline .pipeline-step-btn:hover .pipeline-name {
   color: var(--color-text-primary);
+}
+
+html[data-theme="dark"] .swiss-intro {
+  border-bottom-color: #21362f;
+}
+
+html[data-theme="dark"] .swiss-headline-accent {
+  color: var(--color-text-primary);
+  box-shadow: inset 0 -0.32em 0 rgba(89, 207, 160, 0.32);
+}
+
+html[data-theme="dark"] .swiss-intro:hover .swiss-headline-accent {
+  box-shadow: inset 0 -0.44em 0 rgba(89, 207, 160, 0.4);
+}
+
+html[data-theme="dark"] .swiss-eyebrow {
+  color: #67d7a8;
+}
+
+html[data-theme="dark"] .quality-pipeline.swiss-pipeline {
+  border-color: #223830;
+  background: #101d19;
+}
+
+html[data-theme="dark"] .swiss-pipe-caption {
+  border-color: #1f342d;
+  background: #0c1714;
+}
+
+html[data-theme="dark"] .swiss-pipeline .pipeline-stage-pill {
+  background: rgba(89, 207, 160, 0.16);
+  color: #67d7a8;
+}
+
+html[data-theme="dark"] .swiss-index {
+  border-top-color: #243c34;
+}
+
+html[data-theme="dark"] .swiss-index-row {
+  border-bottom-color: #1e322b;
+}
+
+html[data-theme="dark"] .swiss-index-row:last-child {
+  border-bottom-color: #243c34;
+}
+
+html[data-theme="dark"] .swiss-index-row:last-child .swiss-index-term {
+  color: #67d7a8;
+}
+
+html[data-theme="dark"] .swiss-index-row:hover {
+  background: linear-gradient(90deg, rgba(89, 207, 160, 0.08) 0%, transparent 90%);
+}
+
+html[data-theme="dark"] .swiss-index-num {
+  background: rgba(89, 207, 160, 0.14);
+  color: #67d7a8;
+}
+
+html[data-theme="dark"] .swiss-index-toggle {
+  border-color: #264037;
+  background: #111d1a;
+  color: #67d7a8;
+}
+
+html[data-theme="dark"] .swiss-index-toggle:hover {
+  border-color: var(--color-accent-grad-start);
+  background: #162923;
+  color: #84e2ba;
 }
 
 html[data-theme="dark"] .swiss-pipeline .pipeline-node,
