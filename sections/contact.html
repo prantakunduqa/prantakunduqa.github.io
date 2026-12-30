@@ -21,7 +21,7 @@
       <div class="swiss-cl-row">
         <dt class="swiss-cl-key">Email</dt>
         <dd class="swiss-cl-val">
-          <a href="mailto:pranta@arogga.net">pranta@arogga.net <span aria-hidden="true">&#8599;</span></a>
+          <a href="mailto:pritamkundu.pk5@gmail.com">pritamkundu.pk5@gmail.com <span aria-hidden="true">&#8599;</span></a>
         </dd>
       </div>
       <div class="swiss-cl-row">
@@ -45,34 +45,70 @@
     </dl>
 
     <form id="contact-form" class="swiss-contact-form" novalidate>
-      <div class="swiss-form-row">
-        <div class="swiss-field">
-          <label class="swiss-label" for="contact-name">Full Name</label>
-          <input id="contact-name" class="swiss-input" type="text" name="Name" placeholder="Your name" autocomplete="name" required />
+      <div class="swiss-form-surface">
+        <div class="swiss-form-head">
+          <div class="swiss-form-head-text">
+            <h4 class="swiss-form-title">Send a direct message</h4>
+            <p class="swiss-form-sub">Tell me a bit about your team, role, or project goals.</p>
+          </div>
+          <span class="swiss-form-badge">
+            <span class="swiss-exp-dot" aria-hidden="true"></span>
+            <span>Fast reply</span>
+          </span>
         </div>
-        <div class="swiss-field">
-          <label class="swiss-label" for="contact-email">Email Address</label>
-          <input id="contact-email" class="swiss-input" type="email" name="Email" placeholder="you@company.com" autocomplete="email" required />
+
+        <div class="swiss-form-row">
+          <div class="swiss-field">
+            <label class="swiss-label" for="contact-name">Full Name</label>
+            <div class="swiss-input-wrap">
+              <svg class="swiss-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input id="contact-name" class="swiss-input" type="text" name="Name" placeholder="Your full name" autocomplete="name" required />
+            </div>
+          </div>
+          <div class="swiss-field">
+            <label class="swiss-label" for="contact-email">Email Address</label>
+            <div class="swiss-input-wrap">
+              <svg class="swiss-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="m3 7 9 6 9-6"/>
+              </svg>
+              <input id="contact-email" class="swiss-input" type="email" name="Email" placeholder="you@company.com" autocomplete="email" required />
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="swiss-field">
-        <label class="swiss-label" for="contact-message">Message</label>
-        <textarea id="contact-message" class="swiss-input swiss-textarea" rows="4" name="Message" placeholder="Tell me about the role, project, or question..." required></textarea>
-      </div>
+        <div class="swiss-field">
+          <label class="swiss-label" for="contact-message">Message</label>
+          <div class="swiss-input-wrap swiss-input-wrap-textarea">
+            <svg class="swiss-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <textarea id="contact-message" class="swiss-input swiss-textarea" rows="4" name="Message" placeholder="Share the role, QA automation scope, or question..." required></textarea>
+          </div>
+        </div>
 
-      <div class="hp-field" aria-hidden="true">
-        <label for="contact-website">Website</label>
-        <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" />
-      </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+        </div>
 
-      <div class="swiss-form-foot">
-        <button type="submit" id="contact-submit" class="contact-submit-btn">
-          Send Message &rarr;
-        </button>
-        <span class="swiss-reply-note">Usually replies within 24h</span>
+        <div class="swiss-form-foot">
+          <button type="submit" id="contact-submit" class="contact-submit-btn">
+            Send Message &rarr;
+          </button>
+          <span class="swiss-reply-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+            <span>Usually replies within 24h</span>
+          </span>
+        </div>
+        <div id="contact-status" class="contact-status" role="status" aria-live="polite"></div>
       </div>
-      <div id="contact-status" class="contact-status" role="status" aria-live="polite"></div>
     </form>
   </div>
 

@@ -399,14 +399,12 @@ html[data-theme="dark"] .theme-icon-moon {
   content: "";
   position: absolute;
   inset: -120%;
-  background: conic-gradient(
-    from 0deg,
-    rgba(78, 178, 134, 0.18) 0deg,
-    rgba(63, 111, 128, 0.35) 120deg,
-    #4eb286 200deg,
-    #6bc45f 250deg,
-    rgba(78, 178, 134, 0.18) 360deg
-  );
+  background: conic-gradient(from 0deg,
+      rgba(78, 178, 134, 0.18) 0deg,
+      rgba(63, 111, 128, 0.35) 120deg,
+      #4eb286 200deg,
+      #6bc45f 250deg,
+      rgba(78, 178, 134, 0.18) 360deg);
   animation: avail-border-spin 3.8s linear infinite;
   z-index: 0;
   pointer-events: none;
@@ -496,6 +494,7 @@ html[data-theme="dark"] .theme-icon-moon {
     transform: scale(1);
     opacity: 0.75;
   }
+
   75%,
   100% {
     transform: scale(2.8);
@@ -520,6 +519,7 @@ html[data-theme="dark"] .theme-icon-moon {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .header-avail-pill::before,
   .avail-beacon::after {
     animation: none;
@@ -827,7 +827,7 @@ html[data-theme="dark"] .theme-icon-moon {
   transition: color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, transform 0.24s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.action-btn > * {
+.action-btn>* {
   position: relative;
   z-index: 1;
 }
@@ -874,12 +874,10 @@ button.action-btn::after {
   bottom: 0;
   left: 0;
   width: 48%;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.34) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.34) 50%,
+      transparent 100%);
   transform: translateX(-160%) skewX(-18deg);
   transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
   z-index: 0;
@@ -5606,8 +5604,8 @@ button.action-btn:hover svg {
 
 .swiss-contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-  gap: 28px 40px;
+  grid-template-columns: minmax(0, 265px) minmax(0, 1fr);
+  gap: 24px 30px;
   padding: 26px 0 10px;
   border-top: 1px solid #dce6e1;
   align-items: start;
@@ -5617,19 +5615,68 @@ button.action-btn:hover svg {
 .swiss-contact-ledger {
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@keyframes contact-orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes contact-border-flow {
+  0% {
+    background-position: 0% 0%, 0% 50%;
+  }
+  50% {
+    background-position: 0% 0%, 100% 50%;
+  }
+  100% {
+    background-position: 0% 0%, 0% 50%;
+  }
 }
 
 .swiss-cl-row {
-  padding: 12px 0;
-  border-bottom: 1px solid #e6eee9;
+  position: relative;
+  padding: 13px 15px 13px 17px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f6fbf8 100%) padding-box,
+    linear-gradient(120deg, #c2dfd3 0%, #4eb286 35%, #6bc45f 55%, #3f6f80 80%, #c2dfd3 100%) border-box;
+  background-size: 100% 100%, 260% 260%;
+  animation: contact-border-flow 5.5s ease infinite;
+  box-shadow: 0 4px 14px rgba(16, 48, 40, 0.05);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.swiss-cl-row:first-child {
-  padding-top: 0;
+.swiss-cl-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, var(--color-accent-grad-start), var(--color-accent));
+  opacity: 0.78;
+  transition: opacity 0.2s ease, top 0.2s ease, bottom 0.2s ease;
 }
 
-.swiss-cl-row:last-child {
-  border-bottom: 0;
+.swiss-cl-row:hover {
+  box-shadow: 0 10px 22px rgba(78, 178, 134, 0.16);
+  transform: translateY(-1.5px);
+}
+
+.swiss-cl-row:hover::before {
+  opacity: 1;
+  top: 8px;
+  bottom: 8px;
 }
 
 .swiss-cl-key {
@@ -5638,8 +5685,8 @@ button.action-btn:hover svg {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-text-subtle);
-  margin-bottom: 3px;
+  color: #2b7a62;
+  margin-bottom: 4px;
 }
 
 .swiss-cl-val {
@@ -5661,16 +5708,127 @@ button.action-btn:hover svg {
 }
 
 .swiss-cl-docs {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+  margin-top: 4px;
 }
 
-/* Right Minimal Form */
+.swiss-cl-docs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-accent-border);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.swiss-cl-docs a:hover {
+  border-color: var(--color-accent-grad-start);
+  background: #dff3e4;
+  color: var(--color-accent-dark);
+  transform: translateY(-1px);
+}
+
+.swiss-cl-docs .swiss-meta-sep {
+  display: none;
+}
+
+/* Right Eye-Catching Contact Form Card with Animated Conic Border */
 .swiss-contact-form {
+  position: relative;
+  padding: 2px;
+  border-radius: 19px;
+  background: #cbe2d8;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 18px 42px rgba(16, 48, 40, 0.09),
+    0 4px 14px rgba(78, 178, 134, 0.12);
+}
+
+.swiss-contact-form::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(180%, 1200px);
+  height: max(180%, 1200px);
+  background: conic-gradient(
+    from 0deg,
+    rgba(63, 111, 128, 0.28) 0deg,
+    #3f6f80 70deg,
+    #4eb286 145deg,
+    #6bc45f 210deg,
+    #2dd4bf 265deg,
+    rgba(78, 178, 134, 0.24) 320deg,
+    rgba(63, 111, 128, 0.28) 360deg
+  );
+  animation: contact-orbit-spin 6s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.swiss-form-surface {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 17px;
+  padding: 24px 26px 22px;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse 70% 45% at 96% 0%, rgba(78, 178, 134, 0.11) 0%, transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f5fbf8 100%);
+}
+
+.swiss-form-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(78, 178, 134, 0.2);
+}
+
+.swiss-form-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #1b5c4d 0%, #2d9568 55%, #4eb286 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.swiss-form-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.swiss-form-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-accent-border);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .swiss-form-row {
@@ -5682,52 +5840,204 @@ button.action-btn:hover svg {
 .swiss-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .swiss-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--color-text-subtle);
+  background: linear-gradient(90deg, #1e6b58 0%, #2e9969 58%, #4eb286 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.swiss-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3f6f80, #6bc45f);
+  box-shadow: 0 0 8px rgba(78, 178, 134, 0.55);
+  flex-shrink: 0;
+}
+
+.swiss-field:focus-within .swiss-label {
+  filter: saturate(1.25) brightness(1.06);
+  transform: translateX(2px);
+}
+
+.swiss-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 12px;
+  background: #c5ded3;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 3px 10px rgba(16, 48, 40, 0.045);
+  transition: box-shadow 0.22s ease, transform 0.2s ease;
+}
+
+.swiss-input-wrap::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(180%, 760px);
+  height: max(180%, 760px);
+  background: conic-gradient(
+    from 0deg,
+    rgba(63, 111, 128, 0.22) 0deg,
+    #3f6f80 80deg,
+    #4eb286 165deg,
+    #6bc45f 230deg,
+    #2dd4bf 285deg,
+    rgba(78, 178, 134, 0.2) 340deg,
+    rgba(63, 111, 128, 0.22) 360deg
+  );
+  animation: contact-orbit-spin 4.4s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.swiss-form-row .swiss-field:nth-child(2) .swiss-input-wrap::before {
+  animation-delay: -1.5s;
+}
+
+.swiss-input-wrap-textarea::before {
+  animation-delay: -2.9s;
+}
+
+.swiss-input-wrap:hover {
+  box-shadow: 0 6px 16px rgba(78, 178, 134, 0.14);
+}
+
+.swiss-input-wrap:hover::before,
+.swiss-input-wrap:focus-within::before {
+  opacity: 1;
+}
+
+.swiss-input-wrap:focus-within {
+  box-shadow:
+    0 0 0 4px rgba(78, 178, 134, 0.18),
+    0 10px 24px rgba(78, 178, 134, 0.2);
+}
+
+.swiss-input-icon {
+  position: absolute;
+  left: 14px;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  color: #3a8b6f;
+  pointer-events: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.swiss-input-wrap-textarea .swiss-input-icon {
+  top: 14px;
+}
+
+.swiss-field:hover .swiss-input-icon {
+  color: var(--color-accent-grad-start);
+}
+
+.swiss-field:focus-within .swiss-input-icon {
+  color: var(--color-accent-dark);
+  transform: scale(1.08);
 }
 
 .swiss-input {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #dce6e1;
-  border-radius: 8px;
-  background: #ffffff;
+  padding: 11px 14px 11px 40px;
+  border: 0;
+  border-radius: 10px;
+  background: #f9fcfb;
   font-family: inherit;
   font-size: 13.5px;
+  font-weight: 500;
   color: #162320;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
+.swiss-input::placeholder {
+  color: #4f7367;
+  font-weight: 450;
+  opacity: 1;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.swiss-input:hover,
 .swiss-input:focus {
-  border-color: var(--color-accent-grad-start);
-  box-shadow: 0 0 0 3px rgba(78, 178, 134, 0.14);
+  background: #ffffff;
+}
+
+.swiss-input:focus::placeholder {
+  color: #77998e;
+  opacity: 0.78;
 }
 
 .swiss-textarea {
   resize: vertical;
-  min-height: 112px;
+  min-height: 118px;
+  line-height: 1.55;
+  padding-top: 12px;
 }
 
 .swiss-form-foot {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 16px;
+  padding-top: 4px;
+}
+
+.swiss-contact-form .contact-submit-btn {
+  padding: 11px 24px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #3f6f80 0%, var(--color-accent-grad-start) 52%, var(--color-accent) 100%);
+  box-shadow: 0 8px 20px rgba(78, 178, 134, 0.32);
+}
+
+.swiss-contact-form .contact-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(78, 178, 134, 0.4);
 }
 
 .swiss-reply-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--color-text-subtle);
+  color: #48645b;
+}
+
+.swiss-reply-note svg {
+  width: 14px;
+  height: 14px;
+  color: var(--color-accent-dark);
+  flex-shrink: 0;
 }
 
 .swiss-site-foot {
@@ -5746,11 +6056,20 @@ button.action-btn:hover svg {
 @media (max-width: 780px) {
   .swiss-contact-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 22px;
   }
 
   .swiss-form-row {
     grid-template-columns: 1fr;
+  }
+
+  .swiss-form-surface {
+    padding: 20px 18px;
+  }
+
+  .swiss-form-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
@@ -5777,9 +6096,7 @@ button.action-btn:hover svg {
   color: var(--color-text-muted);
 }
 
-.swiss-eyebrow,
-.swiss-cl-key,
-.swiss-label {
+.swiss-eyebrow {
   font-size: 10.5px;
   letter-spacing: 0.12em;
   color: var(--color-text-subtle);
@@ -5834,7 +6151,6 @@ button.action-btn:hover svg {
 .swiss-exp-row,
 .swiss-index-row,
 .swiss-rec-item,
-.swiss-cl-row,
 .swiss-blog-list .blog-row,
 .swiss-works-meta {
   border-color: var(--color-border);
@@ -6256,15 +6572,97 @@ html[data-theme="dark"] .blog-ghost-btn {
 }
 
 /* Swiss Contact & Footer */
+html[data-theme="dark"] .swiss-cl-row {
+  background:
+    linear-gradient(180deg, #13211d 0%, #101b18 100%) padding-box,
+    linear-gradient(120deg, #243b34 0%, #4eb286 35%, #6bc45f 55%, #5b8fa0 80%, #243b34 100%) border-box;
+  background-size: 100% 100%, 260% 260%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="dark"] .swiss-cl-row:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+}
+
+html[data-theme="dark"] .swiss-cl-key {
+  color: #7ae0a9;
+}
+
+html[data-theme="dark"] .swiss-form-title {
+  background: linear-gradient(90deg, #edf7f3 0%, #7ae0a9 55%, #70bad0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="dark"] .swiss-label {
+  background: linear-gradient(90deg, #7ae0a9 0%, #6bc45f 58%, #70bad0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="dark"] .swiss-cl-docs a {
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+}
+
+html[data-theme="dark"] .swiss-cl-docs a:hover {
+  background: rgba(78, 178, 134, 0.24);
+}
+
+html[data-theme="dark"] .swiss-contact-form {
+  background: #233b33;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme="dark"] .swiss-form-surface {
+  background:
+    radial-gradient(ellipse 70% 45% at 96% 0%, rgba(78, 178, 134, 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #13211d 0%, #0f1b18 100%);
+}
+
+html[data-theme="dark"] .swiss-form-head {
+  border-bottom-color: rgba(78, 178, 134, 0.2);
+}
+
+html[data-theme="dark"] .swiss-input-wrap {
+  background: #264037;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+}
+
+html[data-theme="dark"] .swiss-input-wrap:focus-within {
+  box-shadow:
+    0 0 0 4px rgba(78, 178, 134, 0.22),
+    0 8px 20px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="dark"] .swiss-input-icon {
+  color: #7ae0a9;
+}
+
 html[data-theme="dark"] .swiss-input {
-  border-color: #253b34;
-  background: #111d1a;
+  background: #0d1714;
   color: var(--color-text-primary);
+}
+
+html[data-theme="dark"] .swiss-input:hover,
+html[data-theme="dark"] .swiss-input:focus {
+  background: #111f1b;
 }
 
 html[data-theme="dark"] .swiss-input::placeholder,
 html[data-theme="dark"] .swiss-blog-search .blog-search-input::placeholder {
-  color: var(--color-text-subtle);
+  color: #88a89d;
+}
+
+html[data-theme="dark"] .swiss-input:focus::placeholder {
+  color: #6d8c82;
+}
+
+html[data-theme="dark"] .swiss-reply-note {
+  color: var(--color-text-muted);
 }
 
 html[data-theme="dark"] .swiss-site-foot {

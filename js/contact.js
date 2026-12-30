@@ -1,9 +1,8 @@
 window.Portfolio = window.Portfolio || {};
 
 window.Portfolio.contact = (function () {
-  const GOOGLE_SHEET_ENDPOINT =
-    "https://script.google.com/macros/s/AKfycbwTO7-ymna6gO30frTnOuqfbjpDpnSUr3BNUGXUb9r0wnKKLjH0a7jVAQL6PlUQxQM/exec";
-  const FALLBACK_EMAIL = "pranta@arogga.net";
+  const RECIPIENT_EMAIL = "pritamkundu.pk5@gmail.com";
+  const EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function setStatus(statusEl, kind, message, includeMailFallback = false) {
@@ -18,8 +17,8 @@ window.Portfolio.contact = (function () {
       nodes.push(document.createTextNode(" "));
       nodes.push(
         el("a", {
-          href: `mailto:${FALLBACK_EMAIL}`,
-          text: FALLBACK_EMAIL
+          href: `mailto:${RECIPIENT_EMAIL}`,
+          text: RECIPIENT_EMAIL
         })
       );
       nodes.push(document.createTextNode("."));
@@ -27,11 +26,7 @@ window.Portfolio.contact = (function () {
     statusEl.replaceChildren(...nodes);
   }
 
-  function validate(formData) {
-    const name = String(formData.get("Name") || "").trim();
-    const email = String(formData.get("Email") || "").trim();
-    const message = String(formData.get("Message") || "").trim();
-
+  function validate(name, email, message) {
     if (name.length < 2) return "Please enter your full name.";
     if (!EMAIL_PATTERN.test(email)) return "Please enter a valid email address.";
     if (message.length < 5) return "Please enter a message (at least 5 characters).";
@@ -55,35 +50,64 @@ window.Portfolio.contact = (function () {
         return;
       }
 
-      const error = validate(formData);
+      const name = String(formData.get("Name") || "").trim();
+      const email = String(formData.get("Email") || "").trim();
+      const message = String(formData.get("Message") || "").trim();
+
+      const error = validate(name, email, message);
       if (error) {
         setStatus(statusEl, "err", error);
         return;
       }
 
-      formData.delete("website");
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
       setStatus(statusEl, "", "");
 
       try {
-        const payload = new URLSearchParams(formData);
-        // NOTE: Apps Script returns an opaque response under no-cors, so server HTTP errors cannot be inspected here.
-        await fetch(GOOGLE_SHEET_ENDPOINT, {
+        const response = await fetch(EMAIL_ENDPOINT, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-          body: payload.toString()
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _replyto: email,
+            _subject: `New Portfolio Contact from ${name}`,
+            _template: "table",
+            _captcha: "false"
+          })
         });
+
+        const result = await response.json().catch(() => ({}));
+        const isSuccess =
+          response.ok && result.success !== false && result.success !== "false";
+        if (!isSuccess) {
+          throw new Error(result.message || "Request failed");
+        }
+
         setStatus(statusEl, "ok", "Your message has been sent successfully!");
         form.reset();
-      } catch {
-        setStatus(
-          statusEl,
-          "err",
-          "Failed to send message. Please email directly at",
-          true
-        );
+      } catch (err) {
+        const needsActivation =
+          err instanceof Error && /activat/i.test(err.message);
+        if (needsActivation) {
+          setStatus(
+            statusEl,
+            "err",
+            `Activation email sent to ${RECIPIENT_EMAIL}. Please activate it once and try again.`
+          );
+        } else {
+          setStatus(
+            statusEl,
+            "err",
+            "Failed to send message. Please email directly at",
+            true
+          );
+        }
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Send Message →";
