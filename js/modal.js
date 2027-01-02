@@ -113,7 +113,18 @@ window.Portfolio.modal = (function () {
     desc.hidden = true;
     tech.replaceChildren();
     tech.hidden = true;
-    actions.hidden = true;
+
+    if (cert.credentialUrl) {
+      codeLink.href = getSafeUrl(cert.credentialUrl);
+      codeLink.textContent = "Verify Credential";
+      liveLink.removeAttribute("href");
+      liveLink.hidden = true;
+      liveLink.style.display = "none";
+      actions.hidden = false;
+    } else {
+      codeLink.removeAttribute("href");
+      actions.hidden = true;
+    }
     showModal(triggerEl);
   }
 

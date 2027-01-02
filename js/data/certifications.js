@@ -3,6 +3,12 @@ window.Portfolio.DATA = window.Portfolio.DATA || {};
 
 window.Portfolio.DATA.CERTIFICATIONS = [
   {
+    title: "TestMu AI Certified Professional",
+    badge: "AI Testing",
+    image: "./assets/images/certs/testmu-ai-testing.png",
+    credentialUrl: "https://www.testmuai.com/certified/AIT-XNCWY4/"
+  },
+  {
     title: "Long Term Service Award",
     badge: "Professional Milestone",
     image: "./assets/images/certs/long-term-service-award.webp"
